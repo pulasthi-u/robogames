@@ -1,0 +1,2667 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/Parquetry.proto"
+IMPORTABLE EXTERNPROTO "../protos/maze_wall.proto"
+EXTERNPROTO "../protos/maze_new.proto"
+
+WorldInfo {
+  contactProperties [
+    ContactProperties {
+      material2 "support"
+      coulombFriction [
+        0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.6064651057120748 0.5338118602462741 0.5892749556989963 2.184636279135133
+  position 0.8125936289642746 1.4818358502526088 2.689783835045547
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 12 12
+  floorAppearance Parquetry {
+    type "dark strip"
+  }
+}
+Robot {
+  translation 0.625 1.37 0
+  children [
+    Camera {
+      translation 1.09558e-08 0.035 0.02
+      rotation -0.57735126918836 0.5773482691869614 0.57735126918836 2.0944
+    }
+    SpotLight {
+      attenuation 0 0 10
+      beamWidth 0.5
+      cutOffAngle 1.5707963267948966
+      direction 0 15 -1
+      intensity 0.4
+      location 0 0.001 0.024
+    }
+    DEF body Pose {
+      translation 0 0 0.025
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.666667 0 0
+          }
+          geometry Box {
+            size 0.05 0.06 0.03
+          }
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1164.1374222013503
+        axis -1 0 0
+        anchor 0.0275 -0.01 0.02
+      }
+      device [
+        RotationalMotor {
+          name "motor_r"
+        }
+        PositionSensor {
+          name "ps_r"
+        }
+      ]
+      endPoint Solid {
+        translation 0.02750000000022168 -0.009999279908878958 0.019999894672218205
+        rotation 0.6085703059486179 -0.5091970587353891 0.6085725413562743 4.0835459958463405
+        children [
+          DEF wheel Shape {
+            appearance PBRAppearance {
+            }
+            geometry Cylinder {
+              height 0.005
+              radius 0.02
+            }
+          }
+        ]
+        boundingObject USE wheel
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1146.2641296512072
+        axis -1 0 0
+        anchor -0.0275 -0.01 0.02
+      }
+      device [
+        PositionSensor {
+          name "ps_l"
+        }
+        RotationalMotor {
+          name "motor_l"
+        }
+      ]
+      endPoint Solid {
+        translation -0.027504972967900998 -0.010000286855368015 0.019999075363581958
+        rotation -0.6993156269018118 0.14802707394091988 -0.6993179815730575 2.847673870352251
+        children [
+          USE wheel
+        ]
+        name "solid(1)"
+        boundingObject USE wheel
+        physics Physics {
+        }
+      }
+    }
+    Solid {
+      translation 0 0.01 0.01
+      children [
+        DEF support Shape {
+          appearance PBRAppearance {
+            baseColor 0.666667 0 0
+          }
+          geometry Capsule {
+            height 0.019
+            radius 0.0005
+          }
+        }
+      ]
+      name "support"
+      contactMaterial "support"
+      boundingObject USE support
+      physics Physics {
+      }
+    }
+    DistanceSensor {
+      translation 0 0.0305 0.025
+      rotation 0 0 1 1.5708003061004252
+      children [
+        DEF ds Shape {
+          appearance PBRAppearance {
+            baseColor 0.333333 1 1
+          }
+          geometry Box {
+            size 0.001 0.001 0.001
+          }
+        }
+      ]
+      name "ds_fm"
+      type "sonar"
+    }
+    DistanceSensor {
+      translation -0.01 0.0305 0.025
+      rotation 0 0 1 1.5708003061004252
+      children [
+        USE ds
+      ]
+      name "ds_fl"
+      lookupTable [
+        0 3000 0
+        0.1 1500 0
+        0.2 3000 0
+      ]
+    }
+    DistanceSensor {
+      translation 0.01 0.0305 0.025
+      rotation 0 0 1 1.5707996938995747
+      children [
+        USE ds
+      ]
+      name "ds_fr"
+      lookupTable [
+        0 3000 0
+        0.1 1500 0
+        0.2 0 0
+      ]
+    }
+    DistanceSensor {
+      translation 0.0255 0.015 0.025
+      children [
+        USE ds
+      ]
+      name "ds_r"
+      lookupTable [
+        0 0 0
+        0.12 1000 0
+      ]
+    }
+    DistanceSensor {
+      translation -0.0255 0.015 0.025
+      rotation 0 0 1 3.141592653589793
+      children [
+        USE ds
+      ]
+      name "ds_l"
+      lookupTable [
+        0 0 0
+        0.12 1000 0
+      ]
+      type "sonar"
+    }
+    DistanceSensor {
+      translation 0 0.02 0.0099
+      rotation 0 1 0 1.5707996938995747
+      children [
+        USE ds
+      ]
+      name "ds_b"
+      lookupTable [
+        0 4000 0
+        0.01 1500 0
+        0.02 0 0
+      ]
+      type "infra-red"
+    }
+  ]
+  boundingObject USE body
+  physics Physics {
+  }
+  controller "final"
+}
+DEF fire_pit Pose {
+  translation 0 0 -0.0008
+  children [
+    DEF fire_pit_red Pose {
+      translation 1.125 0.875 0.0011
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.4 0
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 0.75 0.75 0.0001
+          }
+        }
+      ]
+    }
+    DEF fire_pit_yellow Pose {
+      translation 1.125 0.885 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0.3
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 1.25 1.25 0.0001
+          }
+        }
+      ]
+    }
+    DEF fire_pit_orange Pose {
+      translation 1.125 0.875 0.0012
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 0.25 0.25 0.0001
+          }
+        }
+      ]
+    }
+  ]
+}
+DEF fire_pit Pose {
+  translation 3.75 0 -0.0008
+  children [
+    DEF fire_pit_red Pose {
+      translation 1.125 0.875 0.0011
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.4 0
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 0.75 0.75 0.0001
+          }
+        }
+      ]
+    }
+    DEF fire_pit_yellow Pose {
+      translation 1.125 0.885 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0.3
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 1.25 1.25 0.0001
+          }
+        }
+      ]
+    }
+    DEF fire_pit_orange Pose {
+      translation 1.125 0.875 0.0012
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 0.25 0.25 0.0001
+          }
+        }
+      ]
+    }
+  ]
+}
+DEF fire_pit Pose {
+  translation 1.25 3 -0.0008
+  children [
+    DEF fire_pit_red Pose {
+      translation 1.125 0.875 0.0011
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.4 0
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 0.75 0.75 0.0001
+          }
+        }
+      ]
+    }
+    DEF fire_pit_yellow Pose {
+      translation 1.125 0.885 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0.3
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 1.25 1.25 0.0001
+          }
+        }
+      ]
+    }
+    DEF fire_pit_orange Pose {
+      translation 1.125 0.875 0.0012
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            metalness 0
+            occlusionMapStrength 0
+          }
+          geometry Box {
+            size 0.25 0.25 0.0001
+          }
+        }
+      ]
+    }
+  ]
+}
+maze_new {
+  translation 0.5 0.13 0
+  children [
+    maze_wall {
+      translation 0.125 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(1)"
+    }
+    maze_wall {
+      translation 0.375 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(2)"
+    }
+    maze_wall {
+      translation 0.625 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(3)"
+    }
+    maze_wall {
+      translation 0.875 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(4)"
+    }
+    maze_wall {
+      translation 1.125 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(5)"
+    }
+    maze_wall {
+      translation 1.375 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(6)"
+    }
+    maze_wall {
+      translation 1.625 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(7)"
+    }
+    maze_wall {
+      translation 1.875 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(8)"
+    }
+    maze_wall {
+      translation 2.125 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(9)"
+    }
+    maze_wall {
+      translation 2.375 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(10)"
+    }
+    maze_wall {
+      translation 2.625 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(11)"
+    }
+    maze_wall {
+      translation 2.875 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(12)"
+    }
+    maze_wall {
+      translation 3.125 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(13)"
+    }
+    maze_wall {
+      translation 3.375 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(14)"
+    }
+    maze_wall {
+      translation 3.625 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(15)"
+    }
+    maze_wall {
+      translation 3.875 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(16)"
+    }
+    maze_wall {
+      translation 4.125 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(17)"
+    }
+    maze_wall {
+      translation 4.375 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(18)"
+    }
+    maze_wall {
+      translation 4.625 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(19)"
+    }
+    maze_wall {
+      translation 4.875 5.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(20)"
+    }
+    maze_wall {
+      translation 0 5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(21)"
+    }
+    maze_wall {
+      translation 2.25 5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(22)"
+    }
+    maze_wall {
+      translation 5 5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(23)"
+    }
+    maze_wall {
+      translation 0.375 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(24)"
+    }
+    maze_wall {
+      translation 0.625 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(25)"
+    }
+    maze_wall {
+      translation 0.875 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(26)"
+    }
+    maze_wall {
+      translation 1.125 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(27)"
+    }
+    maze_wall {
+      translation 1.375 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(28)"
+    }
+    maze_wall {
+      translation 1.875 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(29)"
+    }
+    maze_wall {
+      translation 2.125 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(30)"
+    }
+    maze_wall {
+      translation 2.625 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(31)"
+    }
+    maze_wall {
+      translation 2.875 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(32)"
+    }
+    maze_wall {
+      translation 3.625 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(33)"
+    }
+    maze_wall {
+      translation 4.625 4.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(34)"
+    }
+    maze_wall {
+      translation 0 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(35)"
+    }
+    maze_wall {
+      translation 0.25 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(36)"
+    }
+    maze_wall {
+      translation 1 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(37)"
+    }
+    maze_wall {
+      translation 1.5 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(38)"
+    }
+    maze_wall {
+      translation 2 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(39)"
+    }
+    maze_wall {
+      translation 2.5 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(40)"
+    }
+    maze_wall {
+      translation 3 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(41)"
+    }
+    maze_wall {
+      translation 3.25 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(42)"
+    }
+    maze_wall {
+      translation 4 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(43)"
+    }
+    maze_wall {
+      translation 4.25 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(44)"
+    }
+    maze_wall {
+      translation 5 4.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(45)"
+    }
+    maze_wall {
+      translation 0.625 4.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(46)"
+    }
+    maze_wall {
+      translation 2.375 4.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(47)"
+    }
+    maze_wall {
+      translation 3.375 4.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(48)"
+    }
+    maze_wall {
+      translation 4.375 4.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(49)"
+    }
+    maze_wall {
+      translation 0 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(50)"
+    }
+    maze_wall {
+      translation 0.25 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(51)"
+    }
+    maze_wall {
+      translation 0.5 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(52)"
+    }
+    maze_wall {
+      translation 1 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(53)"
+    }
+    maze_wall {
+      translation 1.25 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(54)"
+    }
+    maze_wall {
+      translation 1.75 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(55)"
+    }
+    maze_wall {
+      translation 2.25 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(56)"
+    }
+    maze_wall {
+      translation 2.75 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(57)"
+    }
+    maze_wall {
+      translation 3.75 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(58)"
+    }
+    maze_wall {
+      translation 4.75 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(59)"
+    }
+    maze_wall {
+      translation 5 4.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(60)"
+    }
+    maze_wall {
+      translation 1.375 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(61)"
+    }
+    maze_wall {
+      translation 1.625 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(62)"
+    }
+    maze_wall {
+      translation 1.875 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(63)"
+    }
+    maze_wall {
+      translation 2.125 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(64)"
+    }
+    maze_wall {
+      translation 2.625 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(65)"
+    }
+    maze_wall {
+      translation 2.875 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(66)"
+    }
+    maze_wall {
+      translation 3.125 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(67)"
+    }
+    maze_wall {
+      translation 3.375 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(68)"
+    }
+    maze_wall {
+      translation 4.125 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(69)"
+    }
+    maze_wall {
+      translation 4.375 4.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(70)"
+    }
+    maze_wall {
+      translation 0 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(71)"
+    }
+    maze_wall {
+      translation 0.25 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(72)"
+    }
+    maze_wall {
+      translation 0.5 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(73)"
+    }
+    maze_wall {
+      translation 0.75 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(74)"
+    }
+    maze_wall {
+      translation 1 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(75)"
+    }
+    maze_wall {
+      translation 1.25 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(76)"
+    }
+    maze_wall {
+      translation 1.75 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(77)"
+    }
+    maze_wall {
+      translation 2.5 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(78)"
+    }
+    maze_wall {
+      translation 3.25 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(79)"
+    }
+    maze_wall {
+      translation 3.75 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(80)"
+    }
+    maze_wall {
+      translation 4 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(81)"
+    }
+    maze_wall {
+      translation 4.25 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(82)"
+    }
+    maze_wall {
+      translation 4.75 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(83)"
+    }
+    maze_wall {
+      translation 5 4.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(84)"
+    }
+    maze_wall {
+      translation 2.125 4.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(85)"
+    }
+    maze_wall {
+      translation 2.375 4.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(86)"
+    }
+    maze_wall {
+      translation 2.875 4.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(87)"
+    }
+    maze_wall {
+      translation 3.625 4.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(88)"
+    }
+    maze_wall {
+      translation 4.625 4.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(89)"
+    }
+    maze_wall {
+      translation 0 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(90)"
+    }
+    maze_wall {
+      translation 0.5 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(91)"
+    }
+    maze_wall {
+      translation 0.75 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(92)"
+    }
+    maze_wall {
+      translation 1 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(93)"
+    }
+    maze_wall {
+      translation 1.5 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(94)"
+    }
+    maze_wall {
+      translation 1.75 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(95)"
+    }
+    maze_wall {
+      translation 2 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(96)"
+    }
+    maze_wall {
+      translation 2.5 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(97)"
+    }
+    maze_wall {
+      translation 2.75 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(98)"
+    }
+    maze_wall {
+      translation 3.25 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(99)"
+    }
+    maze_wall {
+      translation 3.75 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(100)"
+    }
+    maze_wall {
+      translation 4.25 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(101)"
+    }
+    maze_wall {
+      translation 4.75 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(102)"
+    }
+    maze_wall {
+      translation 5 4 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(103)"
+    }
+    maze_wall {
+      translation 1.375 3.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(104)"
+    }
+    maze_wall {
+      translation 3.125 3.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(105)"
+    }
+    maze_wall {
+      translation 3.375 3.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(106)"
+    }
+    maze_wall {
+      translation 4.125 3.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(107)"
+    }
+    maze_wall {
+      translation 4.375 3.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(108)"
+    }
+    maze_wall {
+      translation 0 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(109)"
+    }
+    maze_wall {
+      translation 0.25 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(110)"
+    }
+    maze_wall {
+      translation 0.5 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(111)"
+    }
+    maze_wall {
+      translation 0.75 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(112)"
+    }
+    maze_wall {
+      translation 1 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(113)"
+    }
+    maze_wall {
+      translation 1.75 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(114)"
+    }
+    maze_wall {
+      translation 2.25 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(115)"
+    }
+    maze_wall {
+      translation 2.75 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(116)"
+    }
+    maze_wall {
+      translation 3 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(117)"
+    }
+    maze_wall {
+      translation 3.75 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(118)"
+    }
+    maze_wall {
+      translation 4 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(119)"
+    }
+    maze_wall {
+      translation 4.75 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(120)"
+    }
+    maze_wall {
+      translation 5 3.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(121)"
+    }
+    maze_wall {
+      translation 1.375 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(122)"
+    }
+    maze_wall {
+      translation 1.625 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(123)"
+    }
+    maze_wall {
+      translation 2.125 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(124)"
+    }
+    maze_wall {
+      translation 2.625 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(125)"
+    }
+    maze_wall {
+      translation 3.375 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(126)"
+    }
+    maze_wall {
+      translation 3.625 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(127)"
+    }
+    maze_wall {
+      translation 4.375 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(128)"
+    }
+    maze_wall {
+      translation 4.625 3.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(129)"
+    }
+    maze_wall {
+      translation 0 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(130)"
+    }
+    maze_wall {
+      translation 0.25 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(131)"
+    }
+    maze_wall {
+      translation 0.5 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(132)"
+    }
+    maze_wall {
+      translation 0.75 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(133)"
+    }
+    maze_wall {
+      translation 1 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(134)"
+    }
+    maze_wall {
+      translation 1.25 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(135)"
+    }
+    maze_wall {
+      translation 2 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(136)"
+    }
+    maze_wall {
+      translation 2.5 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(137)"
+    }
+    maze_wall {
+      translation 3 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(138)"
+    }
+    maze_wall {
+      translation 3.25 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(139)"
+    }
+    maze_wall {
+      translation 4.25 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(140)"
+    }
+    maze_wall {
+      translation 5 3.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(141)"
+    }
+    maze_wall {
+      translation 0.875 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(142)"
+    }
+    maze_wall {
+      translation 1.375 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(143)"
+    }
+    maze_wall {
+      translation 1.625 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(144)"
+    }
+    maze_wall {
+      translation 1.875 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(145)"
+    }
+    maze_wall {
+      translation 2.125 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(146)"
+    }
+    maze_wall {
+      translation 2.375 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(147)"
+    }
+    maze_wall {
+      translation 3.625 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(148)"
+    }
+    maze_wall {
+      translation 4.625 3.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(149)"
+    }
+    maze_wall {
+      translation 0 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(150)"
+    }
+    maze_wall {
+      translation 0.25 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(151)"
+    }
+    maze_wall {
+      translation 0.5 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(152)"
+    }
+    maze_wall {
+      translation 1.25 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(153)"
+    }
+    maze_wall {
+      translation 1.75 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(154)"
+    }
+    maze_wall {
+      translation 2.25 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(155)"
+    }
+    maze_wall {
+      translation 2.5 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(156)"
+    }
+    maze_wall {
+      translation 2.75 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(157)"
+    }
+    maze_wall {
+      translation 3 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(158)"
+    }
+    maze_wall {
+      translation 3.25 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(159)"
+    }
+    maze_wall {
+      translation 4 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(160)"
+    }
+    maze_wall {
+      translation 4.25 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(161)"
+    }
+    maze_wall {
+      translation 5 3.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(162)"
+    }
+    maze_wall {
+      translation 0.625 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(163)"
+    }
+    maze_wall {
+      translation 0.875 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(164)"
+    }
+    maze_wall {
+      translation 1.125 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(165)"
+    }
+    maze_wall {
+      translation 3.375 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(166)"
+    }
+    maze_wall {
+      translation 3.625 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(167)"
+    }
+    maze_wall {
+      translation 4.375 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(168)"
+    }
+    maze_wall {
+      translation 4.625 3.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(169)"
+    }
+    maze_wall {
+      translation 0 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(170)"
+    }
+    maze_wall {
+      translation 0.25 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(171)"
+    }
+    maze_wall {
+      translation 1.25 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(172)"
+    }
+    maze_wall {
+      translation 1.5 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(173)"
+    }
+    maze_wall {
+      translation 1.75 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(174)"
+    }
+    maze_wall {
+      translation 2.25 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(175)"
+    }
+    maze_wall {
+      translation 2.75 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(176)"
+    }
+    maze_wall {
+      translation 3 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(177)"
+    }
+    maze_wall {
+      translation 3.25 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(178)"
+    }
+    maze_wall {
+      translation 3.75 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(179)"
+    }
+    maze_wall {
+      translation 4.25 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(180)"
+    }
+    maze_wall {
+      translation 4.75 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(181)"
+    }
+    maze_wall {
+      translation 5 3 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(182)"
+    }
+    maze_wall {
+      translation 0.625 2.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(183)"
+    }
+    maze_wall {
+      translation 1.875 2.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(184)"
+    }
+    maze_wall {
+      translation 2.375 2.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(185)"
+    }
+    maze_wall {
+      translation 2.625 2.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(186)"
+    }
+    maze_wall {
+      translation 0 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(187)"
+    }
+    maze_wall {
+      translation 0.25 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(188)"
+    }
+    maze_wall {
+      translation 1 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(189)"
+    }
+    maze_wall {
+      translation 1.25 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(190)"
+    }
+    maze_wall {
+      translation 1.5 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(191)"
+    }
+    maze_wall {
+      translation 3 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(192)"
+    }
+    maze_wall {
+      translation 3.25 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(193)"
+    }
+    maze_wall {
+      translation 3.5 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(194)"
+    }
+    maze_wall {
+      translation 3.75 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(195)"
+    }
+    maze_wall {
+      translation 4 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(196)"
+    }
+    maze_wall {
+      translation 4.25 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(197)"
+    }
+    maze_wall {
+      translation 4.5 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(198)"
+    }
+    maze_wall {
+      translation 4.75 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(199)"
+    }
+    maze_wall {
+      translation 5 2.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(200)"
+    }
+    maze_wall {
+      translation 0.625 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(201)"
+    }
+    maze_wall {
+      translation 0.875 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(202)"
+    }
+    maze_wall {
+      translation 1.625 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(203)"
+    }
+    maze_wall {
+      translation 1.875 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(204)"
+    }
+    maze_wall {
+      translation 2.125 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(205)"
+    }
+    maze_wall {
+      translation 2.375 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(206)"
+    }
+    maze_wall {
+      translation 2.625 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(207)"
+    }
+    maze_wall {
+      translation 2.875 2.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(208)"
+    }
+    maze_wall {
+      translation 0 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(209)"
+    }
+    maze_wall {
+      translation 1.25 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(210)"
+    }
+    maze_wall {
+      translation 1.75 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(211)"
+    }
+    maze_wall {
+      translation 2.25 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(212)"
+    }
+    maze_wall {
+      translation 3.25 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(213)"
+    }
+    maze_wall {
+      translation 4.25 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(214)"
+    }
+    maze_wall {
+      translation 5 2.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(215)"
+    }
+    maze_wall {
+      translation 0.625 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(216)"
+    }
+    maze_wall {
+      translation 0.875 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(217)"
+    }
+    maze_wall {
+      translation 1.125 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(218)"
+    }
+    maze_wall {
+      translation 1.375 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(219)"
+    }
+    maze_wall {
+      translation 1.875 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(220)"
+    }
+    maze_wall {
+      translation 2.625 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(221)"
+    }
+    maze_wall {
+      translation 3.125 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(222)"
+    }
+    maze_wall {
+      translation 3.375 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(223)"
+    }
+    maze_wall {
+      translation 4.125 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(224)"
+    }
+    maze_wall {
+      translation 4.375 2.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(225)"
+    }
+    maze_wall {
+      translation 0 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(226)"
+    }
+    maze_wall {
+      translation 0.25 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(227)"
+    }
+    maze_wall {
+      translation 0.5 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(228)"
+    }
+    maze_wall {
+      translation 1.5 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(229)"
+    }
+    maze_wall {
+      translation 2 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(230)"
+    }
+    maze_wall {
+      translation 3 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(231)"
+    }
+    maze_wall {
+      translation 3.5 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(232)"
+    }
+    maze_wall {
+      translation 3.75 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(233)"
+    }
+    maze_wall {
+      translation 4 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(234)"
+    }
+    maze_wall {
+      translation 4.5 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(235)"
+    }
+    maze_wall {
+      translation 4.75 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(236)"
+    }
+    maze_wall {
+      translation 5 2.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(237)"
+    }
+    maze_wall {
+      translation 1.625 2.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(238)"
+    }
+    maze_wall {
+      translation 2.125 2.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(239)"
+    }
+    maze_wall {
+      translation 2.625 2.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(240)"
+    }
+    maze_wall {
+      translation 3.125 2.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(241)"
+    }
+    maze_wall {
+      translation 4.125 2.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(242)"
+    }
+    maze_wall {
+      translation 0 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(243)"
+    }
+    maze_wall {
+      translation 0.25 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(244)"
+    }
+    maze_wall {
+      translation 0.5 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(245)"
+    }
+    maze_wall {
+      translation 0.75 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(246)"
+    }
+    maze_wall {
+      translation 1 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(247)"
+    }
+    maze_wall {
+      translation 1.25 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(248)"
+    }
+    maze_wall {
+      translation 1.75 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(249)"
+    }
+    maze_wall {
+      translation 2.25 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(250)"
+    }
+    maze_wall {
+      translation 2.75 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(251)"
+    }
+    maze_wall {
+      translation 3 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(252)"
+    }
+    maze_wall {
+      translation 3.5 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(253)"
+    }
+    maze_wall {
+      translation 3.75 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(254)"
+    }
+    maze_wall {
+      translation 4.5 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(255)"
+    }
+    maze_wall {
+      translation 4.75 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(256)"
+    }
+    maze_wall {
+      translation 5 2 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(257)"
+    }
+    maze_wall {
+      translation 1.625 1.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(258)"
+    }
+    maze_wall {
+      translation 1.875 1.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(259)"
+    }
+    maze_wall {
+      translation 2.375 1.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(260)"
+    }
+    maze_wall {
+      translation 0 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(261)"
+    }
+    maze_wall {
+      translation 0.5 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(262)"
+    }
+    maze_wall {
+      translation 1 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(263)"
+    }
+    maze_wall {
+      translation 1.5 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(264)"
+    }
+    maze_wall {
+      translation 2 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(265)"
+    }
+    maze_wall {
+      translation 2.5 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(266)"
+    }
+    maze_wall {
+      translation 3.25 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(267)"
+    }
+    maze_wall {
+      translation 3.5 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(268)"
+    }
+    maze_wall {
+      translation 3.75 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(269)"
+    }
+    maze_wall {
+      translation 4 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(270)"
+    }
+    maze_wall {
+      translation 4.25 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(271)"
+    }
+    maze_wall {
+      translation 4.5 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(272)"
+    }
+    maze_wall {
+      translation 4.75 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(273)"
+    }
+    maze_wall {
+      translation 5 1.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(274)"
+    }
+    maze_wall {
+      translation 0.875 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(275)"
+    }
+    maze_wall {
+      translation 1.375 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(276)"
+    }
+    maze_wall {
+      translation 2.125 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(277)"
+    }
+    maze_wall {
+      translation 2.625 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(278)"
+    }
+    maze_wall {
+      translation 2.875 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(279)"
+    }
+    maze_wall {
+      translation 3.125 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(280)"
+    }
+    maze_wall {
+      translation 4.125 1.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(281)"
+    }
+    maze_wall {
+      translation 0 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(282)"
+    }
+    maze_wall {
+      translation 0.25 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(283)"
+    }
+    maze_wall {
+      translation 0.5 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(284)"
+    }
+    maze_wall {
+      translation 1 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(285)"
+    }
+    maze_wall {
+      translation 1.75 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(286)"
+    }
+    maze_wall {
+      translation 2.25 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(287)"
+    }
+    maze_wall {
+      translation 3.5 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(288)"
+    }
+    maze_wall {
+      translation 3.75 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(289)"
+    }
+    maze_wall {
+      translation 4.5 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(290)"
+    }
+    maze_wall {
+      translation 4.75 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(291)"
+    }
+    maze_wall {
+      translation 5 1.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(292)"
+    }
+    maze_wall {
+      translation 0.875 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(293)"
+    }
+    maze_wall {
+      translation 1.375 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(294)"
+    }
+    maze_wall {
+      translation 2.125 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(295)"
+    }
+    maze_wall {
+      translation 2.375 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(296)"
+    }
+    maze_wall {
+      translation 2.625 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(297)"
+    }
+    maze_wall {
+      translation 2.875 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(298)"
+    }
+    maze_wall {
+      translation 3.125 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(299)"
+    }
+    maze_wall {
+      translation 3.375 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(300)"
+    }
+    maze_wall {
+      translation 4.125 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(301)"
+    }
+    maze_wall {
+      translation 4.375 1.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(302)"
+    }
+    maze_wall {
+      translation 0 1.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(303)"
+    }
+    maze_wall {
+      translation 0.25 1.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(304)"
+    }
+    maze_wall {
+      translation 0.75 1.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(305)"
+    }
+    maze_wall {
+      translation 1.75 1.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(306)"
+    }
+    maze_wall {
+      translation 4 1.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(307)"
+    }
+    maze_wall {
+      translation 5 1.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(308)"
+    }
+    maze_wall {
+      translation 0.125 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(309)"
+    }
+    maze_wall {
+      translation 0.625 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(310)"
+    }
+    maze_wall {
+      translation 0.875 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(311)"
+    }
+    maze_wall {
+      translation 1.125 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(312)"
+    }
+    maze_wall {
+      translation 1.375 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(313)"
+    }
+    maze_wall {
+      translation 1.625 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(314)"
+    }
+    maze_wall {
+      translation 1.875 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(315)"
+    }
+    maze_wall {
+      translation 2.125 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(316)"
+    }
+    maze_wall {
+      translation 2.375 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(317)"
+    }
+    maze_wall {
+      translation 2.625 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(318)"
+    }
+    maze_wall {
+      translation 2.875 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(319)"
+    }
+    maze_wall {
+      translation 3.125 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(320)"
+    }
+    maze_wall {
+      translation 3.375 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(321)"
+    }
+    maze_wall {
+      translation 4.125 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(322)"
+    }
+    maze_wall {
+      translation 4.375 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(323)"
+    }
+    maze_wall {
+      translation 4.625 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(324)"
+    }
+    maze_wall {
+      translation 4.875 1.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(325)"
+    }
+    maze_wall {
+      translation 0 1 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(326)"
+    }
+    maze_wall {
+      translation 0.75 1 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(327)"
+    }
+    maze_wall {
+      translation 4 1 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(328)"
+    }
+    maze_wall {
+      translation 5 1 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(329)"
+    }
+    maze_wall {
+      translation 0.125 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(330)"
+    }
+    maze_wall {
+      translation 0.375 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(331)"
+    }
+    maze_wall {
+      translation 0.875 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(332)"
+    }
+    maze_wall {
+      translation 1.125 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(333)"
+    }
+    maze_wall {
+      translation 1.375 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(334)"
+    }
+    maze_wall {
+      translation 1.625 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(335)"
+    }
+    maze_wall {
+      translation 1.875 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(336)"
+    }
+    maze_wall {
+      translation 2.125 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(337)"
+    }
+    maze_wall {
+      translation 2.375 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(338)"
+    }
+    maze_wall {
+      translation 2.625 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(339)"
+    }
+    maze_wall {
+      translation 2.875 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(340)"
+    }
+    maze_wall {
+      translation 3.125 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(341)"
+    }
+    maze_wall {
+      translation 3.375 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(342)"
+    }
+    maze_wall {
+      translation 3.625 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(343)"
+    }
+    maze_wall {
+      translation 4.125 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(344)"
+    }
+    maze_wall {
+      translation 4.375 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(345)"
+    }
+    maze_wall {
+      translation 4.625 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(346)"
+    }
+    maze_wall {
+      translation 4.875 0.875 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(347)"
+    }
+    maze_wall {
+      translation 0 0.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(348)"
+    }
+    maze_wall {
+      translation 0.75 0.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(349)"
+    }
+    maze_wall {
+      translation 1.75 0.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(350)"
+    }
+    maze_wall {
+      translation 5 0.75 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(351)"
+    }
+    maze_wall {
+      translation 0.125 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(352)"
+    }
+    maze_wall {
+      translation 0.375 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(353)"
+    }
+    maze_wall {
+      translation 0.875 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(354)"
+    }
+    maze_wall {
+      translation 1.125 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(355)"
+    }
+    maze_wall {
+      translation 1.375 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(356)"
+    }
+    maze_wall {
+      translation 1.625 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(357)"
+    }
+    maze_wall {
+      translation 1.875 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(358)"
+    }
+    maze_wall {
+      translation 2.125 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(359)"
+    }
+    maze_wall {
+      translation 2.375 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(360)"
+    }
+    maze_wall {
+      translation 2.625 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(361)"
+    }
+    maze_wall {
+      translation 2.875 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(362)"
+    }
+    maze_wall {
+      translation 3.125 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(363)"
+    }
+    maze_wall {
+      translation 3.375 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(364)"
+    }
+    maze_wall {
+      translation 3.625 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(365)"
+    }
+    maze_wall {
+      translation 3.875 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(366)"
+    }
+    maze_wall {
+      translation 4.375 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(367)"
+    }
+    maze_wall {
+      translation 4.625 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(368)"
+    }
+    maze_wall {
+      translation 4.875 0.625 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(369)"
+    }
+    maze_wall {
+      translation 0 0.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(370)"
+    }
+    maze_wall {
+      translation 1.75 0.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(371)"
+    }
+    maze_wall {
+      translation 5 0.5 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(372)"
+    }
+    maze_wall {
+      translation 0.125 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(373)"
+    }
+    maze_wall {
+      translation 0.375 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(374)"
+    }
+    maze_wall {
+      translation 0.625 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(375)"
+    }
+    maze_wall {
+      translation 0.875 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(376)"
+    }
+    maze_wall {
+      translation 1.125 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(377)"
+    }
+    maze_wall {
+      translation 1.375 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(378)"
+    }
+    maze_wall {
+      translation 1.875 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(379)"
+    }
+    maze_wall {
+      translation 2.125 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(380)"
+    }
+    maze_wall {
+      translation 2.375 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(381)"
+    }
+    maze_wall {
+      translation 2.625 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(382)"
+    }
+    maze_wall {
+      translation 2.875 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(383)"
+    }
+    maze_wall {
+      translation 3.125 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(384)"
+    }
+    maze_wall {
+      translation 3.375 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(385)"
+    }
+    maze_wall {
+      translation 3.625 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(386)"
+    }
+    maze_wall {
+      translation 3.875 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(387)"
+    }
+    maze_wall {
+      translation 4.125 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(388)"
+    }
+    maze_wall {
+      translation 4.375 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(389)"
+    }
+    maze_wall {
+      translation 4.875 0.375 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(390)"
+    }
+    maze_wall {
+      translation 0 0.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(391)"
+    }
+    maze_wall {
+      translation 0.75 0.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(392)"
+    }
+    maze_wall {
+      translation 4 0.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(393)"
+    }
+    maze_wall {
+      translation 5 0.25 0.05
+      rotation 0 0 1 1.57
+      size 0.26 0.01 0.1
+      name "maze_wall(394)"
+    }
+    maze_wall {
+      translation 0.125 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(395)"
+    }
+    maze_wall {
+      translation 0.375 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(396)"
+    }
+    maze_wall {
+      translation 0.625 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(397)"
+    }
+    maze_wall {
+      translation 0.875 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(398)"
+    }
+    maze_wall {
+      translation 1.125 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(399)"
+    }
+    maze_wall {
+      translation 1.375 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(400)"
+    }
+    maze_wall {
+      translation 1.625 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(401)"
+    }
+    maze_wall {
+      translation 1.875 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(402)"
+    }
+    maze_wall {
+      translation 2.125 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(403)"
+    }
+    maze_wall {
+      translation 2.375 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(404)"
+    }
+    maze_wall {
+      translation 2.625 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(405)"
+    }
+    maze_wall {
+      translation 2.875 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(406)"
+    }
+    maze_wall {
+      translation 3.125 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(407)"
+    }
+    maze_wall {
+      translation 3.375 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(408)"
+    }
+    maze_wall {
+      translation 3.625 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(409)"
+    }
+    maze_wall {
+      translation 3.875 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(410)"
+    }
+    maze_wall {
+      translation 4.125 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(411)"
+    }
+    maze_wall {
+      translation 4.375 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(412)"
+    }
+    maze_wall {
+      translation 4.625 0.125 0.05
+      size 0.26 0.01 0.1
+      name "maze_wall(413)"
+    }
+    maze_wall {
+      translation 4.875 0.125 0.05
+      size 0.26 0.01 0.1
+    }
+  ]
+}
+DEF survivor maze_wall {
+  translation 2.3 3.05 0.05
+  rotation 0 0 1 -0.74
+  size 0.1 0.01 0.1
+  name "suv_01"
+  baseColor 0.21 1 0
+}
+DEF survivor maze_wall {
+  translation 1.45 1.7 0.05
+  rotation 0 0 1 -0.74
+  size 0.1 0.01 0.1
+  name "suv_01(1)"
+  baseColor 0.21 1 0
+}
+DEF survivor maze_wall {
+  translation 4.95 1.55 0.05
+  rotation 0 0 1 0.74
+  size 0.1 0.01 0.1
+  name "suv_01(2)"
+  baseColor 0.21 1 0
+}

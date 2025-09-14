@@ -1,0 +1,163 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation 0.21588604070800713 -0.15761247729094444 -0.9636137838520329 4.367732446482755
+  position 0.15828112029658273 -0.7574786819342492 0.29602251241025956
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+}
+Robot {
+  children [
+    DEF robobody Pose {
+      translation 0 0 0.06
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.09 0.09 0.1
+          }
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        anchor 0.05 0 0.02
+      }
+      device [
+        RotationalMotor {
+          name "r"
+        }
+      ]
+      endPoint Solid {
+        translation 0.04999588082733937 -2.6751763469156737e-06 0.019994980197098784
+        rotation 1.8264827459549493e-08 -0.9999999999999997 -1.82793877018158e-08 4.713185400997938
+        children [
+          DEF wheelbounds Shape {
+            appearance PBRAppearance {
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.01
+              radius 0.02
+            }
+          }
+        ]
+        name "r_solid"
+        boundingObject USE wheelbounds
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        anchor -0.05 0 0.02
+      }
+      device [
+        RotationalMotor {
+          name "l"
+        }
+      ]
+      endPoint Solid {
+        translation -0.050004122613063896 -2.678041442070992e-06 0.019994976249885422
+        rotation 1.8285929507360496e-08 -0.9999999999999997 -1.8300509069459284e-08 4.7131854010455125
+        children [
+          DEF wheelbounds Shape {
+            appearance PBRAppearance {
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.01
+              radius 0.02
+            }
+          }
+        ]
+        name "l_solid"
+        boundingObject USE wheelbounds
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 0.05 0.02
+      }
+      device [
+        RotationalMotor {
+          name "f"
+        }
+      ]
+      endPoint Solid {
+        translation 2.67804146084873e-06 0.05000412261309472 0.01999497624991575
+        rotation -0.9999999999999997 1.8283817362760896e-08 1.829840155847794e-08 4.713185401042761
+        children [
+          DEF wheelbounds Shape {
+            appearance PBRAppearance {
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.01
+              radius 0.02
+            }
+          }
+        ]
+        name "f_solid"
+        boundingObject USE wheelbounds
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 -0.05 0.02
+      }
+      device [
+        RotationalMotor {
+          name "b"
+        }
+      ]
+      endPoint Solid {
+        translation 2.6751763474495417e-06 -0.04999588082731728 0.019994980197135317
+        rotation -0.9999999999999997 1.8262736990859335e-08 1.827730775693662e-08 4.713185400995201
+        children [
+          DEF wheelbounds Shape {
+            appearance PBRAppearance {
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.01
+              radius 0.02
+            }
+          }
+        ]
+        name "b_solid"
+        boundingObject USE wheelbounds
+        physics Physics {
+        }
+      }
+    }
+  ]
+  boundingObject USE robobody
+  physics Physics {
+  }
+  controller "my_controller"
+}
